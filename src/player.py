@@ -11,11 +11,6 @@ _SPRITE_CACHE = {}
 
 
 def _load_sprite(path_str):
-    """Charge un sprite PNG depuis le disque (avec cache global).
-
-    Evite que le meme fichier soit charge plusieurs fois en memoire,
-    ce qui causait la repetition visuelle des joueurs.
-    """
     if path_str in _SPRITE_CACHE:
         return _SPRITE_CACHE[path_str]
     path = Path(path_str)
@@ -31,11 +26,6 @@ def _load_sprite(path_str):
 
 
 class Player:
-    """Represente un joueur dans la course de Pampelune.
-
-    Gere les deplacements, les effets (boost/bouclier), les animations
-    de course (idle vs run) et l'affichage via sprites PNG.
-    """
 
     def __init__(self, name, color,
                  controls, y, player_id=1):
@@ -67,9 +57,6 @@ class Player:
         self._path_idle = f"assets/images/player{player_id}_idle.png"
         self._path_run  = f"assets/images/player{player_id}_run.png"
 
-    # ------------------------------------------------------------------
-    # Reinitialisation entre les manches
-    # ------------------------------------------------------------------
 
     def reset_for_round(self, y):
         """Replace le joueur au depart pour une nouvelle manche."""
@@ -82,9 +69,6 @@ class Player:
         self.anim_timer = self.anim_state = 0
         self.last_velocity.update(0, 0)
 
-    # ------------------------------------------------------------------
-    # Entrees clavier
-    # ------------------------------------------------------------------
 
     def handle_input(self, keys):
         """Calcule et applique le deplacement selon les touches pressees."""
@@ -97,13 +81,11 @@ class Player:
         self.pos.x += vx
         self.pos.y += vy
 
-    # ------------------------------------------------------------------
-    # Mise a jour par frame
-    # ------------------------------------------------------------------
+
 
     def update(self):
         """Met a jour vitesse, timers, position limite et animation."""
-        # Boost actif : vitesse x1.8
+       
         if self.boost_timer > 0:
             self.boost_timer -= 1
             self.speed = self.base_speed * 1.8
@@ -127,9 +109,7 @@ class Player:
         self.pos.x = max(0, self.pos.x)
         self.rect.topleft = (int(self.pos.x), int(self.pos.y))
 
-    # ------------------------------------------------------------------
-    # Collisions et objets
-    # ------------------------------------------------------------------
+   
 
     def apply_hit(self, knockback=36):
         """Subi un coup si non protege. Retourne True si le coup est effectif."""
@@ -152,12 +132,8 @@ class Player:
         elif used == "shield": self.shield_timer = 180
         return used
 
-    # ------------------------------------------------------------------
-    # Rendu
-    # ------------------------------------------------------------------
 
     def draw(self, screen):
-        """Dessine le sprite du joueur (idle ou run) avec halo de bouclier."""
         # Choisir le bon sprite selon la frame d'animation
         sprite = _load_sprite(self._path_run if self.anim_state == 1 else self._path_idle)
 

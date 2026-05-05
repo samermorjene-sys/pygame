@@ -43,7 +43,6 @@ class Game:
         self.final_winner = ""
         self.players = self._create_players()
 
-    # ── Setup ──────────────────────────────────────────────────────────────
 
     def _load_background(self):
         path = Path("assets/images/background.png")
@@ -65,7 +64,6 @@ class Game:
             Player("Joueur 2", (255, 170, 100),  p2_controls, y=360, player_id=2),
         ]
 
-    # ── Reset ──────────────────────────────────────────────────────────────
 
     def _reset_full_match(self):
         self.players = self._create_players()
@@ -88,7 +86,6 @@ class Game:
         self.level.reset()
         self.state = "playing"
 
-    # ── Events ─────────────────────────────────────────────────────────────
 
     def _handle_event(self, event: pygame.event.Event):
         if event.type == pygame.QUIT:
@@ -115,7 +112,6 @@ class Game:
             if   used == "boost":  player.score += 5; self.sound.play("boost")
             elif used == "shield": player.score += 3; self.sound.play("shield")
 
-    # ── Update ─────────────────────────────────────────────────────────────
 
     def _update_playing(self):
         if self.between_rounds:
@@ -197,7 +193,6 @@ class Game:
         self.round_no += 1
         self.between_rounds = True
 
-    # ── Draw ───────────────────────────────────────────────────────────────
 
     def _draw_track(self):
         if self._bg:
@@ -233,7 +228,6 @@ class Game:
             self.screen.blit(shadow, (cx + 2, 92))
             self.screen.blit(msg, (cx, 90))
 
-    # ── Main loop ──────────────────────────────────────────────────────────
 
     def run(self):
         while self.running:

@@ -18,7 +18,6 @@ def _load_img(path, size=None):
 
 
 class UI:
-    """Gere le rendu de tous les ecrans et du HUD."""
 
     def __init__(self):
         self.font_hud   = pygame.font.Font(None, 28)
@@ -28,17 +27,13 @@ class UI:
         self.font_title = pygame.font.Font(None, 96)
         self.font_cta   = pygame.font.Font(None, 54)
 
-        self._victory_img = None  # charge au 1er appel
+        self._victory_img = None 
 
     def _get_victory_img(self):
         """Charge l'image de victoire une seule fois (apres pygame.init)."""
         if self._victory_img is None:
             self._victory_img = _load_img("assets/images/victory_char.png")
         return self._victory_img
-
-    # ------------------------------------------------------------------
-    # Utilitaires
-    # ------------------------------------------------------------------
 
     def _shadow(self, screen, font, text, color, sx, sy, sh_color=(0,0,0), offset=3):
         """Dessine un texte avec ombre portee."""
@@ -54,22 +49,18 @@ class UI:
         screen.blit(sh, (x+2, y+2))
         screen.blit(surf, (x, y))
 
-    # ------------------------------------------------------------------
-    # Écran d'accueil
-    # ------------------------------------------------------------------
+
 
     def draw_start(self, screen):
-        """Ecran titre : image a gauche, texte sur fond sombre a droite."""
+  
 
-        # ── Fond entier sombre ──────────────────────────────────────
         screen.fill((10, 10, 16))
 
         vic = self._get_victory_img()
         img_w = vic.get_width() if vic else 0
 
-        # ── Image du coureur : toute la hauteur, côté gauche ────────
+
         if vic:
-            # L'image fait exactement 600px de haut, on la colle à (0,0)
             screen.blit(vic, (0, 0))
 
             # Dégradé de fondu UNIQUEMENT sur le bord droit de l'image
@@ -80,37 +71,35 @@ class UI:
                 pygame.draw.line(fade, (10, 10, 16, a), (x, 0), (x, HEIGHT))
             screen.blit(fade, (img_w - fade_w, 0))
 
-        # ── Zone texte : démarre après l'image + marge ──────────────
-        tx = img_w + 30
-        avail_w = WIDTH - tx - 20   # largeur disponible pour le texte
 
-        # Titre PAMPLONA
+        tx = img_w + 30
+        avail_w = WIDTH - tx - 20  
+
         self._shadow(screen, self.font_title, "PAMPLONA",
                      (255, 255, 255), tx, 70, (60, 40, 0))
         # Titre DUEL RUSH (orange)
         self._shadow(screen, self.font_title, "DUEL RUSH",
                      (255, 165, 0), tx, 165, (80, 40, 0))
 
-        # Sous-titre
+
         sub = self.font_med.render("Course a 2 joueurs  —  Best of 3 manches", True, (180,180,180))
-        # Réduire si trop large
         if sub.get_width() > avail_w:
             sub = pygame.transform.scale(sub, (avail_w, sub.get_height()))
         screen.blit(sub, (tx, 275))
 
-        # Séparateur
+       
         pygame.draw.line(screen, (200, 100, 0), (tx, 315), (WIDTH - 20, 315), 2)
 
-        # Commandes J1
+       
         self._shadow(screen, self.font_med, "J1 :  Z Q S D  +  E",
                      (95, 200, 255), tx, 335, (0, 50, 90))
-        # Commandes J2
+        
         self._shadow(screen, self.font_med, "J2 :  Fleches  +  Shift droit",
                      (255, 170, 100), tx, 378, (90, 50, 0))
 
         pygame.draw.line(screen, (200, 100, 0), (tx, 422), (WIDTH - 20, 422), 2)
 
-        # Règle
+       
         rule = self.font_small.render(
             "Atteins l'arrivee ou elimine ton adversaire !", True, (210,210,210))
         screen.blit(rule, (tx, 434))
@@ -125,13 +114,11 @@ class UI:
             cta_surf = pygame.transform.scale(cta_surf, (avail_w, cta_surf.get_height()))
         screen.blit(cta_surf, (tx, 480))
 
-        # Hint pause
+        
         hint = self.font_small.render("P : pause", True, (90, 90, 90))
         screen.blit(hint, (tx, 560))
 
-    # ------------------------------------------------------------------
-    # HUD en jeu
-    # ------------------------------------------------------------------
+
 
     def draw_hud(self, screen, p1, p2,
                  level: int, high_score, round_no: int):
@@ -161,9 +148,6 @@ class UI:
         for s, y in zip(surfs, ys):
             screen.blit(s, (x, y) if align == "left" else (x - s.get_width(), y))
 
-    # ------------------------------------------------------------------
-    # Pause
-    # ------------------------------------------------------------------
 
     def draw_pause(self, screen):
         overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
@@ -173,9 +157,6 @@ class UI:
         hint = self.font_med.render("Appuie sur P pour reprendre", True, (200,200,200))
         screen.blit(hint, (WIDTH//2 - hint.get_width()//2, HEIGHT//2 + 20))
 
-    # ------------------------------------------------------------------
-    # Game Over
-    # ------------------------------------------------------------------
 
     def draw_game_over(self, screen, winner: str, best_score):
         """Ecran de fin : fond sombre, textes blancs sauf titre en rouge, image a droite."""
@@ -185,7 +166,6 @@ class UI:
 
         vic = self._get_victory_img()
 
-        # ── Image du coureur côté DROIT (miroir) ────────────────────
         img_start_x = 0
         if vic:
             img_flip = pygame.transform.flip(vic, True, False)
@@ -195,7 +175,7 @@ class UI:
             screen.blit(img_flip, (img_x, 0))
             img_start_x = img_x
 
-            # Fondu vers la gauche sur le bord de l'image
+          
             fade_w = 140
             fade = pygame.Surface((fade_w, HEIGHT), pygame.SRCALPHA)
             for x in range(fade_w):
@@ -203,30 +183,30 @@ class UI:
                 pygame.draw.line(fade, (10, 8, 8, a), (x, 0), (x, HEIGHT))
             screen.blit(fade, (img_start_x - 10, 0))
 
-        # ── Zone texte côté GAUCHE ───────────────────────────────────
+        
         tx = 55
 
-        # Titre en ROUGE
+       
         self._shadow(screen, self.font_title, "FIN DE MATCH",
                      (255, 70, 70), tx, 130, (80, 10, 10))
 
-        # Séparateur rouge
+        
         pygame.draw.line(screen, (200, 50, 50), (tx, 240), (tx + 620, 240), 2)
 
-        # Vainqueur en BLANC
+       
         self._shadow(screen, self.font_big,
                      f"Vainqueur : {winner}",
                      (255, 255, 255), tx, 265, (60, 60, 60))
 
-        # Meilleur score en BLANC
+       
         self._shadow(screen, self.font_big,
                      f"Meilleur score : {best_score}",
                      (255, 255, 255), tx, 355, (60, 60, 60))
 
-        # Séparateur
+        
         pygame.draw.line(screen, (200, 50, 50), (tx, 440), (tx + 620, 440), 2)
 
-        # Options en BLANC
+        
         self._shadow(screen, self.font_med,
                      "R : Rejouer          Echap : Quitter",
                      (255, 255, 255), tx, 465, (50, 50, 50))

@@ -4,19 +4,13 @@ import pygame
 
 
 class SoundManager:
-    """Charge et joue les effets sonores du jeu.
 
-    Si pygame.mixer n'est pas disponible ou si un fichier son est absent,
-    toutes les operations se font en mode silencieux (no-op) sans erreur.
-    Sons attendus dans assets/sounds/ :
-        pickup.wav, hit.wav, boost.wav, shield.wav, round_win.wav, game_over.wav
-    """
 
     def __init__(self):
         self.enabled = False
         self.sounds = {}
 
-        # Tentative d'initialisation du mixer audio
+       
         try:
             if not pygame.mixer.get_init():
                 pygame.mixer.init(frequency=44100, size=-16, channels=1, buffer=512)

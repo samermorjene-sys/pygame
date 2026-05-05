@@ -13,11 +13,6 @@ from src.obstacle import Obstacle
 
 
 class LevelManager:
-    """Gere la progression de la difficulte et le spawn des entites.
-
-    Toutes les 20 secondes le niveau augmente :
-    les obstacles arrivent plus vite et plus frequemment.
-    """
 
     def __init__(self):
         self.level = 1
@@ -36,7 +31,7 @@ class LevelManager:
         self.item_spawn_timer = 90
 
     def update(self, obstacles, items):
-        """Fait avancer le temps, monte le niveau et spawne les entites."""
+       
         self.frames += 1
         if self.frames % (60 * 20) == 0:
             self.level += 1
@@ -53,7 +48,7 @@ class LevelManager:
             self.item_spawn_timer = random.randint(260, 420)
 
     def _create_obstacle(self):
-        """Cree un taureau a droite de l'ecran avec vitesse aleatoire."""
+       
         w, h = OBSTACLE_SIZE
         x = WIDTH + random.randint(30, 220)
         y = random.randint(TRACK_TOP + 8, TRACK_BOTTOM - h - 8)
@@ -61,7 +56,7 @@ class LevelManager:
         return Obstacle(x, y, w, h, speed)
 
     def _create_item(self):
-        """Cree un objet ramassable (boost ou bouclier)."""
+        
         kind = random.choice(["boost", "shield"])
         x = WIDTH + random.randint(80, 260)
         y = random.randint(TRACK_TOP + 12, TRACK_BOTTOM - ITEM_SIZE - 12)
